@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clothing Store Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    min-height: 100vh;
+    background-image: url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+  }
+
+  .overlay {
+    min-height: 100vh;
+    background-color: rgba(0,0,0,0.65);
+  }
+
+  .sidebar {
+    min-height: 100vh;
+    background-color: rgba(33,37,41,0.95);
+  }
+
+  .sidebar a {
+    color: #adb5bd;
+    text-decoration: none;
+    padding: 12px;
+    display: block;
+  }
+
+  .sidebar a:hover {
+    background-color: #dc3545;
+    color: #fff;
+  }
+
+  .dashboard-card {
+    border-radius: 10px;
+    color: white;
+    padding: 20px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* Card Background Colors */
+  .bg-products { background-color: #ff6b6b; }
+  .bg-orders { background-color: #6bc5ff; }
+  .bg-customers { background-color: #ffa36b; }
+  .bg-cities { background-color: #6bff95; }
+  .bg-sales { background-color: #d36bff; }
+
+  /* Vertical Chart */
+  .vertical-chart-card {
+    background-image: url('https://images.unsplash.com/photo-1581090700227-8f0f2e5dbd68'); /* Clothing image */
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 20px;
+    height: 350px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .vertical-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    width: 100%;
+    height: 250px;
+    margin-top: 20px;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .bar {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    border-radius: 5px 5px 0 0;
+    color: white;
+    font-weight: bold;
+    padding-bottom: 5px;
+    opacity: 0.9;
+  }
+
+  .bar-products { background-color: #ff6b6b; }
+  .bar-orders { background-color: #6bc5ff; }
+  .bar-customers { background-color: #ffa36b; }
+  .bar-cities { background-color: #6bff95; }
+  .bar-sales { background-color: #d36bff; }
+
+  .bar-labels {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    margin-top: 10px;
+    font-weight: 500;
+    color: white;
+  }
+
+  /* Pie Chart */
+  .pie-chart-card {
+    background-image: url('https://images.unsplash.com/photo-1593032465173-322e5b12eeca'); /* Clothing image */
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 20px;
+    color: white;
+    text-align: center;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+
+  .pie-chart {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #ff6b6b 0% 18%,
+      #6bc5ff 18% 53%,
+      #ffa36b 53% 68%,
+      #6bff95 68% 70%,
+      #d36bff 70% 100%
+    );
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .pie-chart span {
+    position: absolute;
+    font-weight: bold;
+    color: white;
+  }
+
+  .pie-legend {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pie-legend div {
+    display: flex;
+    align-items: center;
+    margin: 5px 10px;
+    font-weight: 500;
+    color: white;
+  }
+
+  .pie-legend span {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 5px;
+    border-radius: 3px;
+  }
+
+  .legend-products { background-color: #ff6b6b; }
+  .legend-orders { background-color: #6bc5ff; }
+  .legend-customers { background-color: #ffa36b; }
+  .legend-cities { background-color: #6bff95; }
+  .legend-sales { background-color: #d36bff; }
+</style>
+</head>
+
+<body>
+<div class="overlay">
+  <div class="container-fluid">
+    <div class="row">
+
+      <!-- Sidebar -->
+      <div class="col-md-2 sidebar p-0">
+        <h4 class="text-center text-white py-3">Fashion Admin</h4>
+        <a href="#">Dashboard</a>
+        <a href="#">Products</a>
+        <a href="#">Categories</a>
+        <a href="#">Orders</a>
+        <a href="#">Customers</a>
+        <a href="#">Sales</a>
+      </div>
+
+      <!-- Main Content -->
+      <div class="col-md-10 p-4">
+        <h2 class="mb-4 text-white">Clothing Store Dashboard</h2>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card bg-products">
+              <h6>Total Products</h6>
+              <h3>450</h3>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card bg-orders">
+              <h6>Total Orders</h6>
+              <h3>1,820</h3>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card bg-customers">
+              <h6>Customers</h6>
+              <h3>1,350</h3>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card bg-cities">
+              <h6>Cities Covered</h6>
+              <h3>28</h3>
+            </div>
+          </div>
+
+          <div class="col-md-3 col-sm-6">
+            <div class="dashboard-card bg-sales">
+              <h6>Total Sales</h6>
+              <h3>₹7,85,000</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horizontal layout for charts -->
+        <div class="row g-4">
+          <div class="col-md-6">
+            <!-- Vertical Chart -->
+            <div class="vertical-chart-card">
+              <h6>Vertical Stats Chart</h6>
+              <div class="vertical-chart">
+                <div class="bar bar-products" style="height: 90%;">450</div>
+                <div class="bar bar-orders" style="height: 80%;">1,820</div>
+                <div class="bar bar-customers" style="height: 70%;">1,350</div>
+                <div class="bar bar-cities" style="height: 20%;">28</div>
+                <div class="bar bar-sales" style="height: 85%;">₹7,85,000</div>
+              </div>
+              <div class="bar-labels">
+                <div>Products</div>
+                <div>Orders</div>
+                <div>Customers</div>
+                <div>Cities</div>
+                <div>Sales</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <!-- Pie Chart -->
+            <div class="pie-chart-card">
+              <h6>Stats Pie Chart</h6>
+              <div class="pie-chart">
+                <span>Total</span>
+              </div>
+              <div class="pie-legend">
+                <div><span class="legend-products"></span>Products</div>
+                <div><span class="legend-orders"></span>Orders</div>
+                <div><span class="legend-customers"></span>Customers</div>
+                <div><span class="legend-cities"></span>Cities</div>
+                <div><span class="legend-sales"></span>Sales</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
